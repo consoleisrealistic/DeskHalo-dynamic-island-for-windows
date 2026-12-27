@@ -1,6 +1,6 @@
 # DeskHalo privacy policy
 
-_Last updated: 30 November 2026_
+_Last updated: 27 December 2026_
 
 DeskHalo is a desktop app that runs on your computer. This policy explains what it does with information.
 
@@ -27,6 +27,13 @@ DeskHalo is a desktop app that runs on your computer. This policy explains what 
 | Hinglish lyrics | Google Translate | The lyric lines being shown in English letters | Only when Hinglish lyrics are turned on |
 | Sharper album art | Apple iTunes Search and Deezer | Song title and artist | When a new song starts and HD covers are on |
 | GitHub page | GitHub API | Your repository searches, and with your own token (encrypted with DPAPI) your activity, notifications and assigned work | Only when you open the GitHub page or add its streak to the idle bar |
+| Song finder (optional) | Google Gemini API with your own key, LRCLIB, Apple iTunes, Deezer, and AudioTag or AudD if you add their key | A few seconds of the recording you start, and the words heard in it | Only when you start the song finder |
+| Circle and ask, Tell DeskHalo, voice typing (optional) | Google Gemini API with your own key | The part of the screen you circle, the line you give, or the recording you make | Only when you use them with a key saved. Simple orders are understood on your PC |
+| Playing next (optional) | Spotify Web API with your own client ID | Requests for your queue and playback, after you sign in; the token is encrypted with DPAPI | Only after you connect Spotify |
+| News | Google Trends, Sky News, Al Jazeera, CBS News, Sky Sports, NDTV and other public news feeds | A request for the latest headlines of your country | When the News tab is showing |
+| Flights | adsb.lol, adsb.fi and adsbdb.com | The flight number you follow | While you follow a flight |
+| Logos | ESPN, CoinCap, flagcdn.com and Financial Modeling Prep | The team, coin, currency or company shown | When a score or a price is showing |
+| Calendars by link | The address you add | A request for that calendar | After you add a link |
 | Update checks (GitHub version only) | [GitHub](https://github.com) | A request for `version.json`, and the installer download if you choose to update | At start-up and every 8 hours, unless you turn it off in Settings › Updates. The Microsoft Store version is updated by the Store |
 
 Each service receives your IP address as part of the connection and handles it under its own privacy policy.
@@ -42,6 +49,10 @@ Each service receives your IP address as part of the connection and handles it u
 - **Phone link and nearby share** work only on your own Wi-Fi. Files and actions go straight between your devices and are not sent to any server. Your phone asks for a PIN the first time.
 - **AI usage limits** for Claude Code and Codex are read on your PC: from Claude Code's status line (only after you connect it) and from Codex's own session logs. Nothing is uploaded.
 - **Public holidays** come from a list built into DeskHalo; no request is made.
+- **Authenticator accounts** are encrypted with Windows Data Protection (DPAPI), can be locked behind Windows Hello, and are not sent anywhere. Backups are encrypted with the password you choose.
+- **Sound and microphone** are only recorded while you use the song finder, voice typing, voice notes, the lyric video or a teleprompter that follows your voice. The teleprompter and the lyric video work on your PC and send nothing.
+- **Text shortcuts** compare the last few keys in memory only and save nothing. They are off until you turn them on and skip password boxes.
+- **Prayer times, birthdays, the pet, the weekly recap and the welcome back card** are worked out on your PC.
 - **Logs** (`island.log`, `crash.log`) stay on your PC. They are only shared if you attach them to a support request.
 
 ## Removing your data

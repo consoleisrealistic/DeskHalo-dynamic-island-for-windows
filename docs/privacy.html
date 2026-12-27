@@ -16,7 +16,7 @@ footer{margin-top:60px;color:#6b6b75;font-size:13px}footer a{color:#9a9aa5;margi
 </style></head><body><div class="w">
 <nav><a href="/"><img src="assets/apple-touch-icon.png" width="28" height="28" alt="" style="border-radius:8px">DeskHalo</a><a class="b" href="/#download">Download</a></nav>
 <h1>DeskHalo privacy policy</h1>
-<p><em>Last updated: 30 November 2026</em></p>
+<p><em>Last updated: 27 December 2026</em></p>
 <p>DeskHalo is a desktop app that runs on your computer. This policy explains what it does with information.</p>
 <h2>The short version</h2>
 <ul>
@@ -113,6 +113,13 @@ footer{margin-top:60px;color:#6b6b75;font-size:13px}footer a{color:#9a9aa5;margi
 <td>Your repository searches, and with your own token (encrypted with DPAPI) your activity, notifications and assigned work</td>
 <td>Only when you open the GitHub page or add its streak to the idle bar</td>
 </tr>
+<tr><td>Song finder (optional)</td><td>Google Gemini API with your own key, LRCLIB, Apple iTunes, Deezer, and AudioTag or AudD if you add their key</td><td>A few seconds of the recording you start, and the words heard in it</td><td>Only when you start the song finder</td></tr>
+<tr><td>Circle and ask, Tell DeskHalo, voice typing (optional)</td><td>Google Gemini API with your own key</td><td>The part of the screen you circle, the line you give, or the recording you make</td><td>Only when you use them with a key saved. Simple orders are understood on your PC</td></tr>
+<tr><td>Playing next (optional)</td><td>Spotify Web API with your own client ID</td><td>Requests for your queue and playback, after you sign in; the token is encrypted with DPAPI</td><td>Only after you connect Spotify</td></tr>
+<tr><td>News</td><td>Google Trends, Sky News, Al Jazeera, CBS News, Sky Sports, NDTV and other public news feeds</td><td>A request for the latest headlines of your country</td><td>When the News tab is showing</td></tr>
+<tr><td>Flights</td><td>adsb.lol, adsb.fi and adsbdb.com</td><td>The flight number you follow</td><td>While you follow a flight</td></tr>
+<tr><td>Logos</td><td>ESPN, CoinCap, flagcdn.com and Financial Modeling Prep</td><td>The team, coin, currency or company shown</td><td>When a score or a price is showing</td></tr>
+<tr><td>Calendars by link</td><td>The address you add</td><td>A request for that calendar</td><td>After you add a link</td></tr>
 <tr>
 <td>Update checks (GitHub version only)</td>
 <td><a href="https://github.com">GitHub</a></td>
@@ -133,6 +140,10 @@ footer{margin-top:60px;color:#6b6b75;font-size:13px}footer a{color:#9a9aa5;margi
 <li><strong>Phone link and nearby share</strong> work only on your own Wi-Fi. Files and actions go straight between your devices and are not sent to any server. Your phone asks for a PIN the first time.</li>
 <li><strong>AI usage limits</strong> for Claude Code and Codex are read on your PC: from Claude Code&#x27;s status line (only after you connect it) and from Codex&#x27;s own session logs. Nothing is uploaded.</li>
 <li><strong>Public holidays</strong> come from a list built into DeskHalo; no request is made.</li>
+<li><b>Authenticator accounts</b> are encrypted with Windows Data Protection (DPAPI), can be locked behind Windows Hello, and are not sent anywhere. Backups are encrypted with the password you choose.</li>
+<li><b>Sound and microphone</b> are only recorded while you use the song finder, voice typing, voice notes, the lyric video or a teleprompter that follows your voice. The teleprompter and the lyric video work on your PC and send nothing.</li>
+<li><b>Text shortcuts</b> compare the last few keys in memory only and save nothing. They are off until you turn them on and skip password boxes.</li>
+<li><b>Prayer times, birthdays, the pet, the weekly recap and the welcome back card</b> are worked out on your PC.</li>
 <li><strong>Logs</strong> (<code>island.log</code>, <code>crash.log</code>) stay on your PC. They are only shared if you attach them to a support request.</li>
 </ul>
 <h2>Removing your data</h2>
