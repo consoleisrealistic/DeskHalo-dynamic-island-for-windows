@@ -1,9 +1,9 @@
 # Translating DeskHalo: Simplified Chinese (zh-CN)
 
-`zh-CN.json` holds 3,285 texts of DeskHalo 1.7.0. The English text is on the left, the Simplified Chinese on the right.
+`zh-CN.json` holds 3,177 texts of DeskHalo 1.7.1. The English text is on the left, the Simplified Chinese on the right.
 
-- 2,596 have a translation today. Most were made by machine, so change anything that reads wrong.
-- 689 are empty (`""`). DeskHalo shows those in English.
+- 2,494 have a translation today. Most were made by machine, so change anything that reads wrong.
+- 683 are empty (`""`). DeskHalo shows those in English.
 
 Part of the work is welcome too. You do not have to finish the whole file.
 

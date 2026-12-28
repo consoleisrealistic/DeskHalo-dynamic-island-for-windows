@@ -1,5 +1,5 @@
 # Island installer
-# Usage:  irm https://raw.githubusercontent.com/consoleisrealistic/dynamic-island-for-windows/main/install.ps1 | iex
+# Usage:  irm https://raw.githubusercontent.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/main/install.ps1 | iex
 #
 # What it does: reads version.json from this repository, downloads IslandSetup.exe from the matching
 # official GitHub release, checks its SHA-256 (and its digital signature once releases are signed),
@@ -13,7 +13,7 @@ function Install-Island {
 
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
-    $Repo = 'consoleisrealistic/dynamic-island-for-windows'
+    $Repo = 'consoleisrealistic/DeskHalo-dynamic-island-for-windows'
     $Feed = "https://raw.githubusercontent.com/$Repo/main/version.json"
     $Publisher = ''
     $MaxBytes = 300MB

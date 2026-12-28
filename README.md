@@ -7,17 +7,30 @@
 **The Dynamic Island for Windows.**
 Music, AI answers, a pet, search, notifications, timers, clipboard and live stats, right at the top of your screen. Free, in 58 languages.
 
-[![Latest release](https://img.shields.io/github/v/release/consoleisrealistic/dynamic-island-for-windows?label=release&color=6c63ff)](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/consoleisrealistic/DeskHalo-dynamic-island-for-windows?label=release&color=6c63ff)](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest)
 [![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows&logoColor=white)](#system-requirements)
 [![License: Freeware](https://img.shields.io/badge/license-freeware-ec48be)](LICENSE)
 
-[**Download**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/IslandSetup.exe) &nbsp;·&nbsp; [**Microsoft Store**](https://apps.microsoft.com/detail/9N1NRZLGGZ8M) &nbsp;·&nbsp; [**Watch the demo**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/Island-demo.mp4) &nbsp;·&nbsp; [**Website**](https://deskhalo.online) &nbsp;·&nbsp; [**Release notes**](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases)
+[**Download**](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest/download/IslandSetup.exe) &nbsp;·&nbsp; [**Microsoft Store**](https://apps.microsoft.com/detail/9N1NRZLGGZ8M) &nbsp;·&nbsp; [**Watch the demo**](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest/download/Island-demo.mp4) &nbsp;·&nbsp; [**Website**](https://deskhalo.online) &nbsp;·&nbsp; [**Release notes**](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases)
 
-<a href="https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/Island-demo.mp4"><img src="assets/demo.gif" width="760" alt="DeskHalo demo: hovering over the island opens the now playing view"></a>
+<a href="https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest/download/Island-demo.mp4"><img src="assets/demo.gif" width="760" alt="DeskHalo demo: hovering over the island opens the now playing view"></a>
 
 <sub>Click the preview to watch the full two-minute demo.</sub>
 
 </div>
+
+---
+
+## What's new in 1.7.1
+
+- Fixed: Windows could write to the disk all the time while DeskHalo was running, on some PCs 20 to 50 MB every second. DeskHalo now reads your notifications only when one comes or goes. Thanks to aherrea for the detailed report
+- The first start after an install or an update is much quicker, because every page comes ready made
+- The welcome window no longer stutters while Settings loads in the background
+- Fixed: DeskHalo did not close when Windows or an installer asked it to
+- Fixed: Alt + F4 made the island disappear while DeskHalo kept running. Now it only folds the island
+- New: report an answer. Tell us when an answer in Ask is wrong or harmful, with the flag under it or in Settings, Ask & Translate
+- Smaller and tidier: code that DeskHalo no longer used is gone
+- DeskHalo has a new address on GitHub. Your updates keep working
 
 ---
 
@@ -104,10 +117,11 @@ The biggest update so far. Everything in it, one by one:
 - The Calendar showed the day and week of the year one too high, and the Controls desktop widget was cut off at the bottom
 - Song titles, messages, notes and tasks are always shown exactly as they are
 
-Earlier versions: [release notes](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases).
+Earlier versions: [release notes](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases).
 
 ## Contents
 
+- [What's new in 1.7.1](#whats-new-in-171)
 - [What's new in 1.7.0](#whats-new-in-170)
 - [Shortcuts](#shortcuts)
 - [Features](#features)
@@ -251,14 +265,14 @@ Every shortcut can be changed in **Settings › Shortcuts**.
 Open **PowerShell** and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/consoleisrealistic/dynamic-island-for-windows/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/main/install.ps1 | iex
 ```
 
 The script checks your Windows version, downloads the latest official installer from this repository's releases, verifies its SHA-256 checksum (and its signature, once releases are signed), then runs it. It never runs a file that fails a check. [Read the script](install.ps1) before running it if you like.
 
 ### Option 2: download the installer
 
-1. Download **[IslandSetup.exe](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest/download/IslandSetup.exe)** from the [latest release](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest).
+1. Download **[IslandSetup.exe](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest/download/IslandSetup.exe)** from the [latest release](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest).
 2. Optional: compare its SHA-256 with `SHA256SUMS.txt` in the same release:
    ```powershell
    Get-FileHash .\IslandSetup.exe -Algorithm SHA256
@@ -270,7 +284,7 @@ The script checks your Windows version, downloads the latest official installer 
 
 ### Option 3: portable
 
-Download **Island-portable.zip** from the [latest release](https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/latest), extract it anywhere and run `Island.exe`. The portable copy tells you about new versions but does not install them.
+Download **Island-portable.zip** from the [latest release](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest), extract it anywhere and run `Island.exe`. The portable copy tells you about new versions but does not install them.
 
 ### Microsoft Store
 
@@ -331,7 +345,7 @@ New, unsigned apps are flagged until they build a reputation. Verify the file's 
 <details>
 <summary><b>Something else</b></summary>
 
-Logs are in `%APPDATA%\island\island.log` and `crash.log`. Please [open an issue](https://github.com/consoleisrealistic/dynamic-island-for-windows/issues) and attach them.
+Logs are in `%APPDATA%\island\island.log` and `crash.log`. Please [open an issue](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/issues) and attach them.
 </details>
 
 ## Privacy
@@ -366,9 +380,9 @@ Full details: [PRIVACY.md](PRIVACY.md).
 
 ## License
 
-DeskHalo is **freeware**: free to use on any number of your own PCs, for personal or commercial work. It is closed source; redistribution and reverse engineering are not permitted. See [LICENSE](LICENSE).
+DeskHalo is **freeware**: free to use on any number of your own PCs, for personal or commercial work. The source code is here to read, but it is not open source: copying, changing or redistributing it needs written permission. See [LICENSE](LICENSE).
 
-This repository holds the public website, documentation, installer script and release downloads. The application's source code is private.
+This repository holds the source code ([src](src)), the website, documentation, translations, the installer script and the release downloads.
 
 **Website:** [deskhalo.online](https://deskhalo.online) · **Support:** [deskhalo.online/support](https://deskhalo.online/support) or [consoleisrealistic@gmail.com](mailto:consoleisrealistic@gmail.com) · **Privacy:** [deskhalo.online/privacy](https://deskhalo.online/privacy)
 

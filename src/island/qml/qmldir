@@ -1,0 +1,6 @@
+singleton Ui 1.0 Ui.qml
+singleton IslandThemes 1.0 IslandThemes.qml
+singleton IslandLayout 1.0 IslandLayout.qml
+singleton EyeCharacters 1.0 EyeCharacters.qml
+singleton IdleBarLayout 1.0 IdleBarLayout.qml
+singleton DkList 1.0 DkList.qml

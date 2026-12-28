@@ -1,0 +1,4 @@
+pyinstaller>=6.16
+pyinstaller-hooks-contrib>=2025.8
+pywin32>=306
+WMI>=1.5

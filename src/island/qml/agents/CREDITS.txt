@@ -1,0 +1,2 @@
+Agent logos from Lobe Icons (https://github.com/lobehub/lobe-icons), MIT License, Copyright (c) LobeHub.
+Each logo is a trademark of its owner and is shown only to identify that tool.

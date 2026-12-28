@@ -5,3 +5,9 @@
 *.gif binary
 *.mp4 binary
 *.ico binary
+*.bmp binary
+*.wav binary
+*.gz binary
+*.qsb binary
+*.svg text
+*.bat text eol=crlf
