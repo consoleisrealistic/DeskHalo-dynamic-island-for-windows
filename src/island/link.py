@@ -1,4 +1,5 @@
 import os
+import math
 import re
 import json
 import time
@@ -243,14 +244,14 @@ class hand(BaseHTTPRequestHandler):
             return
         if p == 'api/pairstart':
             L.newpin()
-            s.send(200, {'ok': True})
+            s.send(200, {'ok': not L.pinwait(), 'wait': L.pinwait()})
             return
         if p == 'api/pair' and isinstance(body, dict):
             k = L.trypin(str(body.get('pin', '')))
             if k:
                 s.send(200, {'ok': True}, 'application/json', {'Set-Cookie': f'dhk={k}; Path=/; Max-Age=31536000; SameSite=Strict; HttpOnly'})
             else:
-                s.send(200, {'ok': False, 'left': max(0, 5 - L.pin[2]) if L.pin else 0})
+                s.send(200, {'ok': False, 'left': 5 - L.miss % 5 if L.pin and not L.pinwait() else 0, 'wait': L.pinwait()})
             return
         if p == 'api/in' and isinstance(body, dict):
             if not L.snap.get('ctl'):
@@ -308,6 +309,8 @@ class link(QObject):
         s.bat = {}
         s.shot = threading.Semaphore(2)
         s.pin = None
+        s.miss, s.block, s.told = 0, 0.0, 0.0
+        s.pinlock = threading.Lock()
         s.pushes = []
         s.wpaths = set()
         s.icons = {}
@@ -343,32 +346,49 @@ class link(QObject):
         m = re.search(r'(?:^|;\s*)dhk=([A-Za-z0-9_\-]+)', ck or '')
         return bool(m) and m.group(1) in s.paired
 
+    def pinwait(s):
+        """Seconds until codes work again. After five wrong tries it takes 30 s, then twice as long each time, up to an hour."""
+        return max(0, math.ceil(s.block - time.monotonic()))
+
     def newpin(s):
-        if s.pin and time.time() < s.pin[1] and s.pin[2] < 5:
-            s.act.emit('pin', s.pin[0])
-            return
-        s.pin = [f'{secrets.randbelow(10000):04d}', time.time() + 180, 0]
-        s._pincode, s._pinend = s.pin[0], s.pin[1]
-        s.chg.emit()
-        s.act.emit('pin', s.pin[0])
+        with s.pinlock:
+            if s.pinwait():
+                return
+            now = time.monotonic()
+            old = s.pin and time.time() < s.pin[1]
+            if old and now - s.told < 3:
+                return
+            s.told = now
+            if not old:
+                s.pin = [f'{secrets.randbelow(1000000):06d}', time.time() + 180]
+                s._pincode, s._pinend = s.pin
+            code = s.pin[0]
+        if not old:
+            s.chg.emit()
+        s.act.emit('pin', code)
 
     def trypin(s, v):
-        if not s.pin or time.time() > s.pin[1] or s.pin[2] >= 5:
-            return ''
-        s.pin[2] += 1
-        if not secrets.compare_digest(v.strip(), s.pin[0]):
-            if s.pin[2] >= 5:
-                s.pin = None
-                s._pincode = ''
-                s.chg.emit()
-            return ''
-        s.pin = None
-        s._pincode = ''
+        with s.pinlock:
+            if s.pinwait() or not s.pin or time.time() > s.pin[1]:
+                return ''
+            good = secrets.compare_digest(v.strip().encode(), s.pin[0].encode())
+            if good:
+                s.miss = 0
+            else:
+                s.miss += 1
+                if s.miss % 5:
+                    return ''
+                s.block = time.monotonic() + min(3600, 30 * 2 ** (s.miss // 5 - 1))
+                log.warning('%d wrong phone codes, pairing waits %d s', s.miss, s.pinwait())
+            s.pin = None
+            s._pincode = ''
+            if good:
+                k = secrets.token_urlsafe(18)
+                s.paired[k] = True
+                s.savepair()
         s.chg.emit()
-        k = secrets.token_urlsafe(18)
-        s.paired.pop(k, None)
-        s.paired[k] = True
-        s.savepair()
+        if not good:
+            return ''
         s.act.emit('paired', '')
         return k
 

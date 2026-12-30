@@ -15,7 +15,7 @@ Item {
         x: 2
         y: 0
         spacing: 8
-        T { anchors.verticalCenter: parent.verticalCenter; text: "AI Agents"; font.pixelSize: 15; font.weight: Font.Bold; elide: Text.ElideNone }
+        T { anchors.verticalCenter: parent.verticalCenter; text: Ui.tr("AI Agents"); font.pixelSize: 15; font.weight: Font.Bold; elide: Text.ElideNone }
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             visible: crew.live > 0

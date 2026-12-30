@@ -572,7 +572,7 @@ Item {
                                 id: appc
                                 width: (parent.width - 16) * .52
                                 height: 560
-                                Lab { x: 26; y: 24; text: "APPS · " + root.d.apps.length }
+                                Lab { x: 26; y: 24; text: Ui.tr("APPS · ") + root.d.apps.length }
                                 T { anchors.right: parent.right; anchors.rightMargin: 26; y: 21; visible: root.pick !== ""; text: Ui.tr("Show all"); color: Ui.blue; font.pixelSize: 12; MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.pick = "" } }
                                 ListView {
                                     add: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 220 } NumberAnimation { property: "scale"; from: .94; to: 1; duration: 300; easing.type: Easing.OutCubic } }
@@ -643,7 +643,7 @@ Item {
                             Card {
                                 width: (parent.width - 16) * .48
                                 height: 560
-                                Lab { x: 26; y: 24; text: root.pick ? "TIMELINE · " + (root.d.apps.filter(a => a.k === root.pick)[0] || {name: ""}).name.toUpperCase() : Ui.cap(Ui.tr("TIMELINE")) }
+                                Lab { x: 26; y: 24; text: root.pick ? Ui.tr("TIMELINE · ") + (root.d.apps.filter(a => a.k === root.pick)[0] || {name: ""}).name.toUpperCase() : Ui.cap(Ui.tr("TIMELINE")) }
                                 ListView {
                                     add: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 220 } NumberAnimation { property: "scale"; from: .94; to: 1; duration: 300; easing.type: Easing.OutCubic } }
                                     remove: Transition { NumberAnimation { property: "opacity"; to: 0; duration: 160 } NumberAnimation { property: "scale"; to: .94; duration: 160 } }

@@ -351,7 +351,7 @@ Item {
                 y: 88
                 width: parent.width
                 spacing: 4
-                T { anchors.horizontalCenter: parent.horizontalCenter; text: done.ok ? (done.d.n === 1 ? (done.d.fmt === "PDF" ? "PDF ready" : Ui.tr("Image converted")) : done.d.n + Ui.tr(" images converted")) : Ui.tr("Couldn't convert"); font.pixelSize: 17; font.weight: Font.DemiBold }
+                T { anchors.horizontalCenter: parent.horizontalCenter; text: done.ok ? (done.d.n === 1 ? (done.d.fmt === "PDF" ? Ui.tr("PDF ready") : Ui.tr("Image converted")) : done.d.n + Ui.tr(" images converted")) : Ui.tr("Couldn't convert"); font.pixelSize: 17; font.weight: Font.DemiBold }
                 T {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: done.ok

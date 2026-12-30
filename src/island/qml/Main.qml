@@ -118,9 +118,9 @@ Item {
     readonly property bool wantcard: mini === "call" && st === "idle" && hov
     onWantcardChanged: if (wantcard) { cardt.stop(); cardy = true } else cardt.restart()
     Timer { id: cardt; interval: root.mini === "call" ? 350 : 1; onTriggered: root.cardy = root.wantcard }
-    readonly property bool manned: mini === "prompt" || mini === "talk" || mini === "hear" || mini === "call" || mini === "back" || mini === "obs" || (mini === "toast" && pop.busy)
+    readonly property bool manned: mini === "prompt" || mini === "talk" || mini === "hear" || mini === "call" || mini === "back" || (mini === "year" && yc.card) || mini === "obs" || (mini === "toast" && pop.busy)
     readonly property bool hearing: tune.st === "pc" || tune.st === "mic" || tune.st === "think"
-    readonly property string mini: prompt.on ? "prompt" : talk.st !== "" ? "talk" : hearing && st === "idle" ? "hear" : pc ? "perm" : ocr ? "ocr" : tst ? "toast" : back.on && !gaming ? "back" : tiny ? "tiny" : idleActivity
+    readonly property string mini: prompt.on ? "prompt" : talk.st !== "" ? "talk" : hearing && st === "idle" ? "hear" : pc ? "perm" : ocr ? "ocr" : tst ? "toast" : newyear.st !== "" && !gaming ? "year" : back.on && !gaming ? "back" : tiny ? "tiny" : idleActivity
     readonly property var idleKeys: [cfg.idleleft, cfg.idlecenter, cfg.idleright]
     Timer { interval: 900000; repeat: true; triggeredOnStart: true; running: cfg.idlecustom && root.idleKeys.includes("github") && github.connected; onTriggered: github.streak() }
     readonly property var ph: ({ pet: 400, song: 372, find: 420, wins: 470, codes: 440, recap: 392, home: IslandLayout.home(cfg.homecards).some(key => !IslandLayout.defaults.includes(key)) ? 326 : 226, all: 418, timer: 400, conv: 350, clip: 360, shelf: 360, notes: 380, prompt: 400, stats: 400, cal: 318, feed: 318, ctl: 300, apps: 430, rem: 330, ask: 456, agents: 380, time: 360, todo: 384, shot: 392, phone: 334, live: 396, github: 396, water: 300, speed: 360, game: 400, wx: 340, disc: 258, meet: 318, set: 330 })
@@ -151,8 +151,8 @@ Item {
     readonly property bool pilln: !inl && !lyr && media.title !== "" && (cfg.pilltxt === 1 || (cfg.pilltxt === 0 && (!cfg.lyrics || media.lines.length === 0 || media.at < 0)))
     readonly property rect body: gone ? Qt.rect(0, 0, 0, 0) : !show ? Qt.rect(ox(tw), bot ? height - 3 : 0, tw * k, 3) : Qt.rect(ox(pod.width) + shift * k, bot ? height - (gap + pod.height) * k : 0, pod.width * k, (gap + pod.height) * k)
     readonly property int ow: ({ pet: 720, song: 720, find: 720, wins: 720, codes: 720, recap: 720, home: 700, all: 700, shelf: 700, clip: 700, notes: 720, prompt: 720, wx: 700, phone: 700, timer: 720, conv: 720, live: 720, github: 720, ask: 700, stats: 700, speed: 700, apps: 700, agents: 700, game: 700, ctl: 700, shot: 700, time: 700, cal: 700, feed: 700 })[page] || 548
-    readonly property real tw: st === "open" ? ow : sideCircle ? 34 : mini === "perm" ? 520 : mini === "ocr" ? 500 : mini === "back" ? 440 : mini === "obs" ? 236 : mini === "agent" ? (crew.top.count > 1 ? 326 : 300) : mini === "prompt" ? 660 : mini === "talk" ? 250 : mini === "hear" ? 262 : mini === "call" ? (cardy ? 372 : 212) : mini === "flight" ? 330 : mini === "toast" ? (tv.i === "sip" ? 470 : pop.ww) : mini === "tiny" ? (cfg.ghud ? hudrow.implicitWidth + 22 : 62) : mini === "hud" ? hudrow.implicitWidth + 28 : mini === "media" ? (inl ? 262 : lyr || (pilln && cfg.pilltxt === 0) ? 460 : pilln ? 380 : 214) : mini === "timer" ? 172 : mini === "voice" ? 214 : mini === "focus" ? 206 : mini === "dl" ? 316 : mini === "score" ? Math.max(260, scrow.implicitWidth + 30) : cfg.idlecustom ? IdleBarLayout.widthFor(cfg.idlewidth) : (cfg.eyes ? 244 : 210) + (cfg.netpill ? 158 : 0)
-    readonly property real th: st === "open" ? ph[page] : mini === "perm" ? pch : mini === "ocr" ? 214 : mini === "back" ? bk.hh : mini === "prompt" ? pr.hh : mini === "talk" || mini === "hear" ? 42 : mini === "call" ? (cardy ? 64 : 34) : mini === "toast" ? (tv.i === "sip" ? 104 : pop.hh) : mini === "tiny" ? 22 : 34
+    readonly property real tw: st === "open" ? ow : sideCircle ? 34 : mini === "perm" ? 520 : mini === "ocr" ? 500 : mini === "year" ? yc.ww : mini === "back" ? 440 : mini === "obs" ? 236 : mini === "agent" ? (crew.top.count > 1 ? 326 : 300) : mini === "prompt" ? 660 : mini === "talk" ? 250 : mini === "hear" ? 262 : mini === "call" ? (cardy ? 372 : 212) : mini === "flight" ? 330 : mini === "toast" ? (tv.i === "sip" ? 470 : pop.ww) : mini === "tiny" ? (cfg.ghud ? hudrow.implicitWidth + 22 : 62) : mini === "hud" ? hudrow.implicitWidth + 28 : mini === "media" ? (inl ? 262 : lyr || (pilln && cfg.pilltxt === 0) ? 460 : pilln ? 380 : 214) : mini === "timer" ? 172 : mini === "voice" ? 214 : mini === "focus" ? 206 : mini === "dl" ? 316 : mini === "score" ? Math.max(260, scrow.implicitWidth + 30) : cfg.idlecustom ? IdleBarLayout.widthFor(cfg.idlewidth) : (cfg.eyes ? 244 : 210) + (cfg.netpill ? 158 : 0)
+    readonly property real th: st === "open" ? ph[page] : mini === "perm" ? pch : mini === "ocr" ? 214 : mini === "year" ? yc.hh : mini === "back" ? bk.hh : mini === "prompt" ? pr.hh : mini === "talk" || mini === "hear" ? 42 : mini === "call" ? (cardy ? 64 : 34) : mini === "toast" ? (tv.i === "sip" ? 104 : pop.hh) : mini === "tiny" ? 22 : 34
     readonly property real gap: root.attached ? 0 : cfg.pstyle === 2 ? 16 : 8
     readonly property bool hov: inside || (hh.hovered && !veto && !gaming) || drop.containsDrag || lure.ok
     readonly property int pace: cfg.ecob && !mon.plug ? 2 : cfg.fps
@@ -208,6 +208,8 @@ Item {
     readonly property bool wantnet: (cfg.idlecustom ? idleKeys.includes("network") : cfg.netpill) && mini === "clock" && st === "idle" && !away
     onWantnetChanged: mon.speed(wantnet && !still)
     onWantposChanged: media.look(wantpos)
+    readonly property bool wantlive: st === "open" && page === "live"
+    onWantliveChanged: live.look(wantlive)
     onTabsChanged: if (tabs.indexOf(page) < 0 && page !== "all" && page !== "game") page = "home"
     onTuckChanged: if (!tuck) show = true
     onBotChanged: turn()
@@ -226,7 +228,9 @@ Item {
     Timer { interval: 40000; running: root.st === "idle" && !root.hov; onTriggered: { root.purged(); hub.doze() } }
     readonly property bool fluid: root.alarm || root.pace === 0 || root.pace === 3
     // The glow moves by itself on the render thread. This clock is only for the bars, for light that follows the music.
-    readonly property bool ticks: busy && (media.play && (cfg.viz || cfg.ledbeat || cfg.ledm === 8) || alarm || (lit && pace === 1))
+    // The bars do the same. Only light that follows the music, and the saving modes, need a clock here.
+    readonly property bool glide: pace === 0 || pace === 3
+    readonly property bool ticks: busy && (media.play && (cfg.ledbeat || cfg.ledm === 8 || (cfg.viz && !glide)) || (alarm || lit) && !glide)
     property real hz: 60
     FrameAnimation {
         running: root.ticks && root.fluid
@@ -590,7 +594,7 @@ Item {
                     else if (root.tst !== null && root.tv.i === "copied") { root.tst = null; root.open("clip") }
                     else if (root.tst !== null && root.tv.i === "held") { root.tst = null; root.open("feed") }
                     else if (root.tst !== null && root.tv.i === "shot") { shelf.show(decodeURIComponent(root.tv.b.replace("file:///", "").replace("file://", ""))); root.tst = null }
-                    else if (root.mini === "perm" || root.mini === "ocr" || root.mini === "back" || root.mini === "prompt" || root.mini === "talk" || root.mini === "hear") return
+                    else if (root.mini === "perm" || root.mini === "ocr" || root.mini === "back" || (root.mini === "year" && yc.card) || root.mini === "prompt" || root.mini === "talk" || root.mini === "hear") return
                     else if (root.tst !== null && pop.otp) return
                     else if (root.mini === "flight" && root.st === "idle") { root.openlive("fly") }
                     else if (root.mini === "agent" && root.pq.id && root.fold === root.pq.id) root.fold = ""
@@ -844,6 +848,7 @@ Item {
                         visible: !root.inl
                         c: media.accent
                         run: media.play && cfg.viz && root.pace !== 2
+                        free: root.glide && root.mini === "media" && !root.away
                         t: visible && root.mini === "media" ? root.beat : 0
                     }
                     Row {
@@ -861,6 +866,7 @@ Item {
                         visible: root.inl
                         c: media.accent
                         run: media.play && cfg.viz && root.pace !== 2
+                        free: root.glide && root.mini === "media" && !root.away
                         t: visible && root.mini === "media" ? root.beat : 0
                     }
                 }
@@ -1022,6 +1028,7 @@ Item {
                 }
 
                 Sw { act: root.mini === "back"; Back { id: bk; act: parent.act } }
+                Sw { act: root.mini === "year"; Year { id: yc; act: parent.act } }
 
                 Sw {
                     id: ob

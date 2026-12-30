@@ -10,7 +10,6 @@ import subprocess
 from logging.handlers import RotatingFileHandler
 
 from island import ver
-from island.base import home
 
 qtmin = (6, 9)
 need = {
@@ -64,6 +63,8 @@ def args():
 
 
 def logs(a):
+    from island.base import home
+    trimlog(os.path.join(home(a.data), 'crash.log'))
     lv = logging.DEBUG if a.debug else logging.INFO
     fmt = logging.Formatter('%(asctime)s %(levelname).1s %(name)s: %(message)s', '%H:%M:%S')
     hs = [RotatingFileHandler(os.path.join(home(a.data), 'island.log'), maxBytes=512_000, backupCount=1, encoding='utf-8')]
@@ -100,6 +101,20 @@ def logs(a):
         faulthandler.enable(crashlog, all_threads=True)
     except Exception as e:
         logging.getLogger('island').warning('crash capture unavailable: %s', e)
+
+
+def trimlog(p, most=512_000, keep=128_000):
+    """Keeps the end of a log that has grown past most bytes."""
+    try:
+        if os.path.getsize(p) <= most:
+            return
+        with open(p, 'rb') as f:
+            f.seek(-keep, os.SEEK_END)
+            b = f.read()
+        with open(p, 'wb') as f:
+            f.write(b[b.find(b'\n') + 1:])
+    except OSError:
+        pass
 
 
 def has(m):
@@ -169,25 +184,9 @@ def helper():
     mod = importlib.import_module('island.' + name)
     return mod.main() or 0
 
-def dlls():
-    if not frozen or sys.platform != 'win32':
-        return
-    import ctypes
-    k = ctypes.windll.kernel32
-    n = ctypes.c_uint32(0)
-    if k.GetCurrentPackageFullName(ctypes.byref(n), None) != 122:
-        return
-    k.SetDefaultDllDirectories.argtypes = [ctypes.c_uint32]
-    k.AddDllDirectory.argtypes = [ctypes.c_wchar_p]
-    k.AddDllDirectory.restype = ctypes.c_void_p
-    base = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
-    k.SetDefaultDllDirectories(0x1000)
-    for d in (base, os.path.join(base, 'PySide6'), os.path.join(base, 'shiboken6'), os.path.dirname(sys.executable)):
-        if os.path.isdir(d):
-            k.AddDllDirectory(d)
-
 def main():
     if frozen:
+        from island.dll import dlls
         dlls()
         code = helper()
         if code is not None:

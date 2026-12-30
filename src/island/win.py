@@ -157,12 +157,35 @@ def rates():
     return {x for x in out if x > 1}
 
 
-@safe()
-def trim():
-    ps = ctypes.windll.psapi
-    ps.EmptyWorkingSet.argtypes = [wintypes.HANDLE]
-    ps.EmptyWorkingSet.restype = wintypes.BOOL
-    return bool(ps.EmptyWorkingSet(wintypes.HANDLE(-1)))
+@safe(0)
+def handback():
+    """Gives memory that was only needed for a moment back to Windows. Program files stay where they are: letting go of those
+    too made the next click read Qt from the disk again. What is needed later comes back page by page, in microseconds.
+    Takes a moment, so call it from a thread. Returns how many bytes it looked at."""
+    class info(ctypes.Structure):
+        _fields_ = [('base', ctypes.c_size_t), ('whole', ctypes.c_size_t), ('first', wintypes.DWORD), ('part', wintypes.WORD), ('size', ctypes.c_size_t),
+                    ('state', wintypes.DWORD), ('protect', wintypes.DWORD), ('type', wintypes.DWORD)]
+    k = ctypes.WinDLL('kernel32')
+    k.VirtualQuery.argtypes, k.VirtualQuery.restype = [ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t], ctypes.c_size_t
+    k.VirtualUnlock.argtypes, k.VirtualUnlock.restype = [ctypes.c_size_t, ctypes.c_size_t], wintypes.BOOL
+    m, at, n, step, since = info(), 0, 0, 2 << 20, 0
+    while k.VirtualQuery(at, ctypes.byref(m), ctypes.sizeof(m)):
+        end = m.base + m.size
+        # Private memory that is in use, and no guard pages: those mark the end of a thread's stack.
+        if m.state == 0x1000 and m.type == 0x20000 and not m.protect & 0x101:
+            for a in range(m.base, end, step):
+                size = min(step, end - a)
+                # Windows answers "was not locked" and takes the pages out of the working set.
+                k.VirtualUnlock(a, size)
+                n += size
+                since += size
+                if since >= 8 << 20:
+                    since = 0
+                    time.sleep(.002)
+        if end <= at:
+            break
+        at = end
+    return n
 
 
 if on:
@@ -324,18 +347,12 @@ def chime(p):
     return p
 
 
-def netio():
-    """Bytes sent and received by all network adapters since the PC started.
-
-    psutil asks Windows for this while it holds back every other Python thread. On some PCs Windows then waits for one of those threads, and DeskHalo never finishes starting."""
-    if not on:
-        import psutil
-        io = psutil.net_io_counters()
-        return io.bytes_sent, io.bytes_recv
-    ip = ctypes.WinDLL('iphlpapi')
-    ip.GetIfTable2.argtypes, ip.GetIfTable2.restype = [ctypes.c_void_p], ctypes.c_ulong
-    ip.FreeMibTable.argtypes, ip.FreeMibTable.restype = [ctypes.c_void_p], None
-    # The adapters that carry an address. Windows also lists their filters and lower halves, which count the same traffic again.
+def adapters(ip):
+    """The adapters that carry an address, looked up twice a minute. Windows also lists their filters and lower halves, which
+    count the same traffic again."""
+    now = time.monotonic()
+    if now < adapters.until:
+        return adapters.real
     ask, have, buf, r = ip.GetAdaptersAddresses, ctypes.c_ulong(16384), None, 111
     ask.argtypes, ask.restype = [ctypes.c_ulong, ctypes.c_ulong, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p], ctypes.c_ulong
     for _ in range(4):
@@ -347,6 +364,25 @@ def netio():
     while at:
         real.add(ctypes.c_uint32.from_address(at + 4).value)
         at = ctypes.c_void_p.from_address(at + 8).value
+    adapters.real, adapters.until = real, now + (30 if real else 5)
+    return real
+
+
+adapters.real, adapters.until = set(), 0.0
+
+
+def netio():
+    """Bytes sent and received by all network adapters since the PC started.
+
+    psutil asks Windows for this while it holds back every other Python thread. On some PCs Windows then waits for one of those threads, and DeskHalo never finishes starting."""
+    if not on:
+        import psutil
+        io = psutil.net_io_counters()
+        return io.bytes_sent, io.bytes_recv
+    ip = ctypes.WinDLL('iphlpapi')
+    ip.GetIfTable2.argtypes, ip.GetIfTable2.restype = [ctypes.c_void_p], ctypes.c_ulong
+    ip.FreeMibTable.argtypes, ip.FreeMibTable.restype = [ctypes.c_void_p], None
+    real = adapters(ip)
     p = ctypes.c_void_p()
     r = ip.GetIfTable2(ctypes.byref(p))
     if r:

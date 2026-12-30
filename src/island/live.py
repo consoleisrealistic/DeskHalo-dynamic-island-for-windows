@@ -180,6 +180,11 @@ class nearsrv(BaseHTTPRequestHandler):
             except (ValueError, TypeError, AttributeError):
                 s.send(400)
                 return
+            # One question at a time from each PC, and not many in all.
+            wait = [o for o in list(L.offers.values()) if o['st'] == 'wait' and time.time() - o['t'] < 60]
+            if len(wait) >= 5 or any(o['ip'] == s.client_address[0] for o in wait):
+                s.send(429)
+                return
             i = uuid.uuid4().hex[:12]
             L.offers[i] = dict(st='wait', frm=str(b.get('from', 'PC'))[:40], files=[(str(f.get('n', 'file'))[:120], int(f.get('s', 0))) for f in b.get('files', [])[:50]], t=time.time(),
                                ip=s.client_address[0])
@@ -259,6 +264,9 @@ class live(QObject):
         s._tickbad = []
         s._tickbusy = False
         s.tickev = threading.Event()
+        s.scoreev = threading.Event()
+        s.shown = False
+        s.ondesk = lambda: bool(s.h.dk) and any(d.get('k') == 'score' for d in s.h.dk.items)
         s._focus = s.idle()
         s._voice = dict(on=False, t0=0, secs=0, busy=False)
         s._peers = []
@@ -290,6 +298,7 @@ class live(QObject):
 
     def stop(s):
         s.run = False
+        s.scoreev.set()
         if s._focus['on']:
             mci('close dhfx')
         if s._voice['on']:
@@ -639,9 +648,20 @@ class live(QObject):
             at = dict(zip(us, p.map(find, us)))
         return [dict(x, la=at[tuple(x['ua'])][0], ga=at[tuple(x['ua'])][1], lb=at[tuple(x['ub'])][0], gb=at[tuple(x['ub'])][1]) for x in rows]
 
+    @Slot(bool)
+    def look(s, on):
+        """The Live page opened or closed."""
+        s.shown = on
+        if on:
+            s.scoreev.set()
+
+    def watched(s):
+        return s.shown or bool(s._pin) or s.ondesk()
+
     def scoreloop(s):
         while s.run:
             wait = 120
+            t0, seen = time.monotonic(), s.watched()
             if s.c('lscore'):
                 got = []
                 for sp in ('cricket', 'soccer'):
@@ -654,15 +674,15 @@ class live(QObject):
                 pin = [x for x in got[24:] if x['id'] == s._pin]
                 got = s.crests(got[:24] + pin, s.pics.have)
                 s.later.emit(lambda g=got: s.scoreset(g))
-                if any(not x['la'] or not x['lb'] for x in got):
+                if seen and any(not x['la'] or not x['lb'] for x in got):
                     more = s.crests(got, s.pics.want)
                     if more != got:
                         s.later.emit(lambda g=more: s.scoreset(g))
                 wait = 25 if any(x['st'] == 'in' for x in got) else 180
-            for _ in range(wait):
-                if not s.run:
-                    return
-                time.sleep(1)
+            # Each answer holds every match there is, so it is asked for often only while somebody follows one.
+            while s.run and time.monotonic() - t0 < (wait if s.watched() else 180) and (seen or not s.watched()):
+                s.scoreev.wait(2)
+                s.scoreev.clear()
 
     def wk(s, x):
         m = re.match(r'\s*(\d+)\s*/\s*(\d+)', x or '')
@@ -1206,6 +1226,17 @@ class live(QObject):
         elif k == 'voice':
             s.voicenote()
 
+    def meetpeer(s, j, ip):
+        """Remembers a PC that said hello. Anything on the network can send here, so odd messages are dropped."""
+        if not isinstance(j, dict) or j.get('dh') != 1:
+            return
+        i, p = j.get('id'), j.get('p', 47851)
+        if not isinstance(i, str) or not i or i == s.uid or not isinstance(p, int) or not 1024 <= p <= 65535:
+            return
+        i = i[:40]
+        if i in s.peerseen or len(s.peerseen) < 40:
+            s.peerseen[i] = dict(id=i, n=str(j.get('n', 'PC'))[:30], ip=ip, p=p, t=time.time())
+
     def nearloop(s):
         srv = None
         sk = None
@@ -1256,18 +1287,20 @@ class live(QObject):
                     try:
                         b, a = sk.recvfrom(2048)
                         j = json.loads(b)
-                        if j.get('dh') == 1 and j.get('id') != s.uid:
-                            s.peerseen[j['id']] = dict(id=j['id'], n=str(j.get('n', 'PC'))[:30], ip=a[0], p=int(j.get('p', 47851)), t=time.time())
+                        s.meetpeer(j, a[0])
                     except socket.timeout:
                         pass
-                    except (ValueError, OSError):
+                    except (ValueError, TypeError, RecursionError):
+                        pass
+                    except OSError:
                         time.sleep(.25)
             else:
                 time.sleep(3)
+            s.peerseen = {k: v for k, v in s.peerseen.items() if time.time() - v['t'] < 10}
             ps = sorted([dict(id=x['id'], n=x['n'], ip=x['ip'], p=x['p']) for x in s.peerseen.values() if time.time() - x['t'] < 10], key=lambda x: x['n'])
             if ps != s._peers:
                 s.later.emit(lambda q=ps: s.peerset(q))
-            for i in [i for i, o in s.offers.items() if time.time() - o['t'] > 600]:
+            for i in [i for i, o in list(s.offers.items()) if time.time() - o['t'] > 600]:
                 s.offers.pop(i, None)
 
     def peerset(s, q):

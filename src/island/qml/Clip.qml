@@ -126,7 +126,7 @@ Item {
                     width: parent.width - 70
                     spacing: 2
                     T { width: parent.width; text: row.modelData.k === "img" ? Ui.tr("Image") : row.modelData.t.trim().split("\n")[0]; font.pixelSize: 12; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                    T { width: parent.width; text: (row.modelData.k === "img" ? row.modelData.w + " × " + row.modelData.h : row.modelData.k === "link" ? row.modelData.t.replace(/^\s*https?:\/\/(www\.)?/, "").split("/")[0] : row.modelData.k === "color" ? "Colour" : r.words(row.modelData.t) + " words") + " · " + r.ago(row.modelData.a); font.pixelSize: 11; color: Ui.faint; elide: Text.ElideRight }
+                    T { width: parent.width; text: (row.modelData.k === "img" ? row.modelData.w + " × " + row.modelData.h : row.modelData.k === "link" ? row.modelData.t.replace(/^\s*https?:\/\/(www\.)?/, "").split("/")[0] : row.modelData.k === "color" ? Ui.tr("Colour") : r.words(row.modelData.t) + Ui.tr(" words")) + " · " + r.ago(row.modelData.a); font.pixelSize: 11; color: Ui.faint; elide: Text.ElideRight }
                 }
                 Ico { visible: row.modelData.p; anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter; n: "pin"; s: 11; w: 2; c: Ui.orange }
                 MouseArea { id: rm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: r.cur = row.modelData.t; onDoubleClicked: { clipb.copy(row.modelData.t); r.done = true; dn.restart() } }

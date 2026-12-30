@@ -72,6 +72,7 @@ class app:
         s.hwnd = 0
         s.guarded, s.wt2, s.av0 = False, None, 0.0
         s.hid = False
+        s.lent, s.leanat, s.leanfor = False, 0.0, 30
         s.dk, s.dgh, s.dmv, s.dst, s.dcalm = False, False, None, 0.0, False
         s.ins = False
         s.look = False
@@ -131,6 +132,7 @@ class app:
                 log.error('qml: %s', e.toString())
             return False
         s.r = v.rootObject()
+        s.r.stChanged.connect(lambda: s.r.property('st') == 'idle' and s.rested())
         s.r.zoned.connect(s.zone)
         s.r.shaded.connect(s.shade)
         s.r.grab.connect(s.drag)
@@ -1022,6 +1024,7 @@ class app:
         s.r.setProperty('held', on)
         if not on:
             QTimer.singleShot(3000, lambda: s.slim(True))
+            QTimer.singleShot(3500, s.rested)
 
     def unedit(s, v):
         if s.ev is v:
@@ -1456,16 +1459,42 @@ class app:
         threading.Thread(target=lambda: __import__('segno'), name='warm', daemon=True).start()
         gc.collect()
         gc.freeze()
+        s.lean()
         s.zt = QTimer(interval=15000, timeout=s.nap)
         s.zt.start()
 
     def nap(s):
         if s.r.property('st') == 'idle' and not s.ins:
             s.slim()
+            s.lean()
+
+    def lean(s, most=44 << 20):
+        """Keeps the memory of the closed island small. Memory that is really in use comes straight back, so when that happens
+        the next try waits longer."""
+        now = time.monotonic()
+        if not win.on or s.lent or now < s.leanat or not isValid(s.r) or s.r.property('st') != 'idle' or s.ins:
+            return
+        if any(getattr(s, n, None) is not None for n in ('pv', 'gv', 'ev', 'tv', 'av', 'hv', 'sv')):
+            return
+        was = win.pws()
+        if was < most:
+            s.leanfor = 30
+            return
+        s.lent = True
+
+        def go():
+            t = time.perf_counter()
+            try:
+                win.handback()
+                log.debug('memory handed back in %d ms: %d MB, now %d MB', (time.perf_counter() - t) * 1000, was / 1048576, win.pws() / 1048576)
+            finally:
+                s.lent = False
+        threading.Thread(target=go, name='lean', daemon=True).start()
+        s.leanat = now + s.leanfor
+        s.leanfor = min(600, s.leanfor * 2)
 
     def slim(s, force=False):
-        """Frees what the pages left behind. The memory Windows holds for the app is left alone: pushing it out made the next
-        click read Qt back from the disk, and on a slow drive that froze the window for seconds."""
+        """Frees what the pages left behind."""
         if not isValid(s.r) or s.r.property('st') != 'idle' or s.ins or not (force or getattr(s, 'still', False)):
             return
         if any(getattr(s, n, None) is not None for n in ('pv', 'gv', 'ev', 'tv', 'av')):
@@ -1484,6 +1513,13 @@ class app:
             gc.collect()
         except Exception as e:
             log.debug('idle cleanup failed: %s', e)
+        s.lean()
+
+    def rested(s):
+        # The island just closed. Wait for its animation, then let go of what the page used.
+        s.leanfor = 30
+        s.leanat = 0
+        QTimer.singleShot(2500, lambda: s.lean(70 << 20))
 
     def probe(s):
         s.last = time.perf_counter()
@@ -1516,7 +1552,7 @@ class app:
             n = time.perf_counter()
             gap = (n - s.last) * 1000
             s.last = n
-            if gap > 250:
+            if gap > 160:
                 log.warning('ui thread stalled %d ms (state %s, page %s, mini %s)', gap, s.r.property('st'), s.r.property('page'), s.r.property('mini'))
 
         def rate():
@@ -1773,6 +1809,9 @@ class app:
             ('07_timer', lambda: s.call('open', 'timer')),
             ('08_clip', lambda: ([h.clip._items.insert(0, dict(t=t, p=i == 2)) for i, t in enumerate(['https://github.com/shandilyaswagat/dynamic_ledge', 'pip install -r requirements.txt', 'meeting moved to 4:30, bring the charger'])], h.clip.sort(), s.call('open', 'clip'))),
             ('09_shelf', lambda: (h.shelf._items.extend([h.shelf.make(p) for p in ('/tmp/report.pdf', '/tmp/cover.png', '/tmp/projects', '/tmp/build.zip')]), h.shelf.chg.emit(), s.call('open', 'shelf'))),
+            ('09_newyear_count', lambda: (r.setProperty('hold', False), r.setProperty('st', 'idle'), setattr(h.newyear, '_st', 'count'), setattr(h.newyear, '_year', 2027), setattr(h.newyear, '_left', 7), h.newyear.chg.emit())),
+            ('09_newyear_card', lambda: (setattr(h.newyear, '_st', 'card'), h.newyear.chg.emit())),
+            ('09_newyear_done', lambda: (setattr(h.newyear, '_st', ''), h.newyear.chg.emit())),
             ('10_notes', lambda: (h.notes.set('ship the island\n- test on two monitors\n- record a demo'), h.notes.chg.emit(), s.call('open', 'notes'))),
             ('11_stats', lambda: s.call('open', 'stats')),
             ('11b_stats_scroll', lambda: s.r.setProperty('dbg', 330)),
@@ -1825,7 +1864,7 @@ class app:
             ('38_pill_squircle', lambda: (h.cfg.insert('pstyle', 3), s.call('open', 'home'))),
             ('39_count', lambda: (r.setProperty('hold', True), setattr(h.live, '_cds', [dict(n='Goa trip', t=time.time() + 86400 * 12 + 5000), dict(n='Semester exams', t=time.time() + 86400 * 40), dict(n='Mom birthday', t=time.time() + 3600 * 30)]), h.live.every(), s.call('open', 'timer'))),
             ('40_markets', lambda: (setattr(h.live, '_tickbad', ['XYZQ']), h.live.every(), s.call('open', 'live'))),
-            ('41_phone_pin', lambda: (h.link.setProperty('live', True) if False else None, setattr(h.link, '_live', True), setattr(h.link, '_pincode', '4821'), setattr(h.link, '_pinend', time.time() + 170), h.link.chg.emit(), r.setProperty('hold', True), s.call('open', 'phone'))),
+            ('41_phone_pin', lambda: (h.link.setProperty('live', True) if False else None, setattr(h.link, '_live', True), setattr(h.link, '_pincode', '482159'), setattr(h.link, '_pinend', time.time() + 170), h.link.chg.emit(), r.setProperty('hold', True), s.call('open', 'phone'))),
             ('99_smoke', lambda: smoke()),
             ('42_sum', lambda: (r.setProperty('hold', True), setattr(h.ask, '_out', dict(kind='sum', text='- **Battery life** improves about 20% thanks to the new chip\n- Ships in March at the same price\n- Camera gains a 5x zoom and better low light\n- Older models get the software update too', busy=False, err='', src='', title='theverge.com/phone-review')), setattr(h.ask, '_keyok', True), h.ask.setProperty('mode', 'sum'), s.call('open', 'ask'))),
             ('43_write', lambda: (setattr(h.ask, '_out', dict(kind='write', text="Hi Priya, thanks for the update. I'll review the draft today and send my notes by Friday morning.", busy=False, err='', src='', title='professional')), h.cfg.insert('wtone', 'professional'), h.ask.setProperty('mode', 'write'), h.ask.chg.emit())),

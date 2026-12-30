@@ -60,7 +60,7 @@ Item {
             T { x: 12; y: 54; width: parent.width - 24; text: r.sn.cput > 0 ? Ui.tr("Thermal zone") : Ui.tr("Not exposed on this PC"); color: Ui.dim; font.pixelSize: 11 }
         }
         Tile { t: "GPU POWER"; v: r.hasg && mon.gpu[5] >= 0 ? Math.round(mon.gpu[5]) + " W" : "--"; u: r.hasg && mon.gpu[6] >= 0 ? "fan " + Math.round(mon.gpu[6]) + "%" : ""; c: "#bf5af2"
-            T { x: 12; y: 54; width: parent.width - 24; text: r.hasg ? mon.gpu[0] : "NVIDIA only"; color: Ui.dim; font.pixelSize: 11; elide: Text.ElideRight }
+            T { x: 12; y: 54; width: parent.width - 24; text: r.hasg ? mon.gpu[0] : Ui.tr("NVIDIA only"); color: Ui.dim; font.pixelSize: 11; elide: Text.ElideRight }
         }
         Tile { t: "DISK"; v: Ui.rate(mon.rd); u: "read"; c: Ui.blue
             T { x: 12; y: 54; width: parent.width - 24; text: "write " + Ui.rate(mon.wr); color: Ui.dim; font.pixelSize: 11 }

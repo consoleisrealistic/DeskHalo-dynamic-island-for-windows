@@ -220,7 +220,7 @@ Item {
                             model: link.pincode.split("")
                             Rectangle {
                                 required property string modelData
-                                width: 38
+                                width: Math.min(38, (pinbox.width - 30) / 6)
                                 height: 48
                                 radius: 12
                                 color: "#161618"
@@ -254,7 +254,7 @@ Item {
                         width: pr.implicitWidth + 16
                         radius: 6
                         color: "#161618"
-                        Row { id: pr; anchors.centerIn: parent; spacing: 5; Ico { n: "lock"; s: 10; w: 2; c: r.tone; anchors.verticalCenter: parent.verticalCenter } T { text: cfg.linkpin !== false ? "PIN pairing" : Ui.tr("No PIN"); font.pixelSize: 11; color: Ui.dim } }
+                        Row { id: pr; anchors.centerIn: parent; spacing: 5; Ico { n: "lock"; s: 10; w: 2; c: r.tone; anchors.verticalCenter: parent.verticalCenter } T { text: cfg.linkpin !== false ? Ui.tr("PIN pairing") : Ui.tr("No PIN"); font.pixelSize: 11; color: Ui.dim } }
                     }
                     T { text: link.url.replace(/^http:\/\//, "").replace(/\/[^/]*\/$/, ""); color: Ui.faint; font.pixelSize: 11; anchors.verticalCenter: parent.verticalCenter; font.features: { "tnum": 1 } }
                 }

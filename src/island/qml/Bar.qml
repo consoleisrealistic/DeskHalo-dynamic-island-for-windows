@@ -28,7 +28,7 @@ Item {
             height: parent.height
             radius: height / 2
             color: r.c
-            Behavior on width { enabled: r.glide > 0 && !r.held && (typeof cfg === "undefined" || cfg.anim !== false); NumberAnimation { duration: r.glide } }
+            Behavior on width { enabled: r.visible && r.glide > 0 && !r.held && (typeof cfg === "undefined" || cfg.anim !== false); NumberAnimation { duration: r.glide } }
             Behavior on color { enabled: (typeof cfg === "undefined" || cfg.anim !== false); ColorAnimation { duration: 400 } }
         }
     }

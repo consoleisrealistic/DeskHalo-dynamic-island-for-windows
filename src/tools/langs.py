@@ -35,7 +35,15 @@ more = ('{n} has a birthday today', "{n}'s birthday is tomorrow", "{n}'s birthda
         'agent update', 'agent updates', 'flight update', 'flight updates', 'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha',
         'Open', 'Search the web', 'Open the page', 'Open in Settings', 'Play', 'Music', 'Volume', 'Sound', 'Brightness', 'Timer', 'Stopwatch', 'Focus', 'Reminder', 'Add a task', 'Write a note', 'Place', 'Side by side', 'Close',
         'Minimize', 'Switch to', 'Show the desktop', 'Night light', 'Keep awake', 'Stop the music later', 'Lock the PC', 'Screenshot', 'Copy text from screen', 'Water', 'Power', 'Fullscreen lyrics', 'Mini player',
-        'App notifications', 'Edge light', 'Pause', 'Sleep', 'Start', 'Drift', 'One line', 'Glow', 'Vinyl', 'Cover')
+        'App notifications', 'Edge light', 'Pause', 'Sleep', 'Start', 'Drift', 'One line', 'Glow', 'Vinyl', 'Cover',
+        # Real texts that look like file names, shortcuts or names to the scan.
+        'AI & Code', 'WhatsApp number', 'OBS recording',
+        'PIN pairing', 'APP SWITCHES', 'WebP is small and sharp, works in browsers and most apps',
+        'A .zip, a folder, an install.inf, or single .cur, .ani or .png files', 'API key', 'Ctrl + Alt + A opens it from anywhere',
+        'COPY TEXT (OCR)', 'Browse for an .exe…', 'UI sounds',
+        'Ctrl + Win + Alt with an arrow key puts the window in front on a part of the screen', 'Pomodoro', 'Pomodoro, timer, stopwatch, reminders and water',
+        'AudioTag key', 'AudD token', 'Ctrl + Alt + G switches it by hand. Ctrl + Alt + Space brings DeskHalo back when hidden',
+        'FPS counter', 'Add .exe', '2. Client ID', 'Midnight')
 
 
 def qml():
@@ -168,7 +176,7 @@ def main(what):
             d = {k: v.replace(a, b) for k, v in d.items()}
         d = {**d, **core[c], **mine}
         for k in ('Notch', 'Pill', 'Space', 'Mochi', 'Ping', 'PING', 'px', 'Mbps', 'VRAM', 'Cc / Bcc', 'Cc: ', 'Bcc: ', ' ms', ' ml', ' px', ' km/h', ' mph', ' Mbps'):
-            d[k] = k
+            d[k] = mine.get(k, k)
         for k in ('CPU TEMP', 'GPU TEMP', 'SSD TEMP'):
             d[k] = mine.get(k, k[:3] + ' °C')
         for k in ('Memory', 'MEMORY'):

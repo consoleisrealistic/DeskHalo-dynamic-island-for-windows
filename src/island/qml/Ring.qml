@@ -8,7 +8,7 @@ Item {
     property color c: "#ffffff"
     property color bg: Qt.rgba(1, 1, 1, .14)
     property real sv: v
-    Behavior on sv { NumberAnimation { duration: 600; easing.type: Easing.OutCubic } }
+    Behavior on sv { enabled: r.visible; NumberAnimation { duration: 600; easing.type: Easing.OutCubic } }
     Behavior on c { ColorAnimation { duration: 300 } }
     Shape {
         anchors.fill: parent

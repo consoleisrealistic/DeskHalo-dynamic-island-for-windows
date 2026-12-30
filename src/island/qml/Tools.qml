@@ -365,6 +365,6 @@ Item {
             Pill { visible: !r.sum; t: "Use as input"; n: "undo"; onTap: ed.text = r.o.text }
             Btn { n: "sync"; s: 28; i: 13; c: Ui.dim; onTap: r.go() }
         }
-        T { visible: r.mine && !!r.o.text; anchors.right: parent.right; anchors.rightMargin: 16; y: 14; text: r.flash || (r.o.text.split(/\s+/).filter(x => x).length + " words"); color: r.flash ? r.acc : Ui.faint; font.pixelSize: 11 }
+        T { visible: r.mine && !!r.o.text; anchors.right: parent.right; anchors.rightMargin: 16; y: 14; text: r.flash || (r.o.text.split(/\s+/).filter(x => x).length + Ui.tr(" words")); color: r.flash ? r.acc : Ui.faint; font.pixelSize: 11 }
     }
 }

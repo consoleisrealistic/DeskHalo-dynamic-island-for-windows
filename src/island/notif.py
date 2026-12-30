@@ -146,7 +146,11 @@ class notif(QObject):
         st = await ls.request_access_async()
         if st != acc.ALLOWED:
             log.warning('windows denied notification access, allow it in Settings > Privacy > Notifications')
-            return
+            # Windows asks only once. The switch in Settings can come later, so look again now and then.
+            while s.on and ls.get_access_status() != acc.ALLOWED:
+                await asyncio.sleep(10)
+            if not s.on:
+                return
         log.info('notification listener ready')
         bind = known.toast_generic
         seen = None

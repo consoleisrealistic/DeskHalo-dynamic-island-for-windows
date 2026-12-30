@@ -440,10 +440,8 @@ class mon(QObject):
         s.note.emit(i, t, u, c)
 
     def used(s):
-        try:
-            return s.me.memory_full_info().uss
-        except Exception:
-            return s.me.memory_info().rss
+        # The number Task Manager shows. psutil would go through every page, which takes longer than the rest of this readout.
+        return win.pws() or s.me.memory_info().rss
 
     def pulse(s):
         first = True

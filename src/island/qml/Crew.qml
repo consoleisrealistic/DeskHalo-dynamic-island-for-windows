@@ -121,7 +121,7 @@ Item {
                         y: 46
                         spacing: 10
                         Rectangle { width: 34; height: 34; radius: 10; color: "#26262a"; Ico { anchors.centerIn: parent; n: "bot"; s: 19; c: "#ffffff" } }
-                        Column { anchors.verticalCenter: parent.verticalCenter; T { text: "AI Agents"; font.pixelSize: 15; font.weight: Font.Bold; elide: Text.ElideNone } T { text: crew.live + Ui.tr(" working · ") + crew.rows.length + Ui.tr(" open"); color: Ui.dim; font.pixelSize: 11; elide: Text.ElideNone } }
+                        Column { anchors.verticalCenter: parent.verticalCenter; T { text: Ui.tr("AI Agents"); font.pixelSize: 15; font.weight: Font.Bold; elide: Text.ElideNone } T { text: crew.live + Ui.tr(" working · ") + crew.rows.length + Ui.tr(" open"); color: Ui.dim; font.pixelSize: 11; elide: Text.ElideNone } }
                     }
                     Column {
                         x: 8

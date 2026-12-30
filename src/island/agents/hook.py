@@ -148,7 +148,8 @@ def console():
 
 
 def connect(wait=0.4):
-    end = time.monotonic() + wait
+    start = time.monotonic()
+    end = start + wait
     while True:
         try:
             if sys.platform == 'win32':
@@ -158,8 +159,9 @@ def connect(wait=0.4):
             s.connect(os.path.join(tempfile.gettempdir(), pipe()))
             s.settimeout(None)
             return s.makefile('rwb', buffering=0)
-        except OSError:
-            if time.monotonic() > end:
+        except OSError as e:
+            # No pipe at all means DeskHalo is not running, so the agent goes on at once. A busy one is worth the wait.
+            if time.monotonic() > (min(end, start + 0.06) if isinstance(e, FileNotFoundError) else end):
                 return None
             time.sleep(0.03)
 

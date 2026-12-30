@@ -463,7 +463,7 @@ Item {
             Opt { t: "Mouse and keyboard from your phone"; d: "Trackpad, typing and slide remote"; key: "linkinput" }
             Opt { t: "Live screen view"; d: "Your phone can see this PC's screen while the Screen tab is open"; key: "linkscreen" }
             Opt { t: "Power controls"; d: "Sleep, restart and shut down from your phone, always with a confirm step"; key: "linkpower" }
-            Opt { t: "Ask for a PIN on new phones"; d: "A 4-digit code shows on the island. Anyone else on your Wi‑Fi can't take control"; key: "linkpin" }
+            Opt { t: "Ask for a PIN on new phones"; d: "A 6-digit code shows on the island. Anyone else on your Wi‑Fi can't take control"; key: "linkpin" }
             Row1 {
                 t: "Paired phones"
                 d: "Phones you already approved connect without a PIN"
@@ -1209,6 +1209,7 @@ Item {
                 Chip { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; t: "Open"; onTap: root.sec = "shortcuts" }
             }
             Opt { t: "Tray icon"; d: "Keep the icon beside the Windows clock"; key: "tray" }
+            Opt { visible: newyear.season; t: "New Year"; d: "Counts down the last minute of the year, then wishes you a happy new one"; key: "newyear" }
             Opt { t: "Launch greeting"; d: "The Island drops open with a hello when DeskHalo starts, then tucks away"; key: "intro" }
             Opt { t: "Start with Windows"; d: "Launch quietly when you sign in"; key: "boot" }
             Opt { objectName: "linksOpt"; t: "Links from scripts"; d: "Let scripts, bots and builds show alerts with deskhalo:// links or DeskHalo --peek \"text\". Web pages can use these links too once you allow them in your browser, and their pop-ups are marked Link"; key: "links" }

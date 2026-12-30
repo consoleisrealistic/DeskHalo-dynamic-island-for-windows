@@ -323,7 +323,7 @@ Item {
             x: 18
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 6
-            text: (r.it.id ? (notes.items.filter(x => x.id === r.cur)[0] || {}).when || "" : "") + " · " + (ed.length ? ed.getText(0, ed.length).trim().split(/\s+/).filter(x => x).length : 0) + " words"
+            text: (r.it.id ? (notes.items.filter(x => x.id === r.cur)[0] || {}).when || "" : "") + " · " + (ed.length ? ed.getText(0, ed.length).trim().split(/\s+/).filter(x => x).length : 0) + Ui.tr(" words")
             color: Qt.rgba(1, 1, 1, .45)
             font.pixelSize: 11
         }

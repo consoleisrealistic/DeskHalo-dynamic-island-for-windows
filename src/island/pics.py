@@ -1,5 +1,6 @@
 """Small logos for teams, companies, coins and currencies: downloaded once, kept on this PC."""
 import os
+import time
 import hashlib
 import logging
 import threading
@@ -34,11 +35,29 @@ def tile(f):
     return light if n and k / n < 92 else dark
 
 
+def tidy(d, most=60 << 20, days=90):
+    """Deletes pictures not used for a long time, and the oldest ones when the folder is too big."""
+    try:
+        with os.scandir(d) as it:
+            fs = sorted(((max(x.stat().st_atime, x.stat().st_mtime), x.stat().st_size, x.path) for x in it if x.is_file()), reverse=True)
+    except OSError:
+        return
+    n = 0
+    for t, size, p in fs:
+        n += size
+        if n > most or time.time() - t > days * 86400:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+
+
 class pics:
     def __init__(s, d):
         s.d = os.path.join(d, 'logos')
         s.bad, s.bg = set(), {}
         s.lock = threading.Lock()
+        threading.Thread(target=tidy, args=(s.d,), name='pictidy', daemon=True).start()
 
     def path(s, u):
         return os.path.join(s.d, hashlib.sha1(u.encode()).hexdigest()[:16] + '.png')

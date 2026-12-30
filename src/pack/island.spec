@@ -26,7 +26,7 @@ if sys.platform == 'win32':
             VarFileInfo([VarStruct('Translation', [1033, 1200])]),
         ])
 
-hidden = ['island.probe', 'island.fps', 'island.update', 'island.agents.hook', 'island.curs', 'island.cart', 'island.usage', 'PySide6.QtSvg', 'island.agents.core', 'island.agents.kinds', 'island.mail.core', 'island.lens', 'island.ask', 'island.calc', 'island.link', 'segno', 'pythoncom', 'pywintypes', 'win32com', 'win32com.client', 'wmi', 'comtypes.stream', 'psutil', 'PySide6.QtNetwork']
+hidden = ['island.probe', 'island.fps', 'island.update', 'island.agents.hook', 'island.dll', 'island.curs', 'island.cart', 'island.usage', 'PySide6.QtSvg', 'island.agents.core', 'island.agents.kinds', 'island.mail.core', 'island.lens', 'island.ask', 'island.calc', 'island.link', 'segno', 'pythoncom', 'pywintypes', 'win32com', 'win32com.client', 'wmi', 'comtypes.stream', 'psutil', 'PySide6.QtNetwork']
 for pkg in ('winrt', 'pycaw', 'screen_brightness_control', 'holidays'):
     try:
         hidden += collect_submodules(pkg)
@@ -71,7 +71,7 @@ a = Analysis(
     datas=datas,
     hiddenimports=hidden,
     hookspath=[],
-    runtime_hooks=[],
+    runtime_hooks=[os.path.join(SPECPATH, 'early.py')],
     excludes=['tkinter', 'unittest', 'pydoc', 'test', 'PySide6.QtWebEngineCore', 'PySide6.QtWebEngineWidgets', 'PySide6.Qt3DCore', 'PySide6.QtCharts',
               'PySide6.QtDataVisualization', 'PySide6.QtMultimedia', 'PySide6.QtPdf', 'PySide6.QtSql', 'PySide6.QtTest', 'PySide6.QtDesigner'],
     noarchive=False,

@@ -77,7 +77,7 @@ class bright(QObject):
 
     def other(s):
         import screen_brightness_control as sbc
-        logging.getLogger('screen_brightness_control').setLevel(logging.ERROR)
+        logging.getLogger('screen_brightness_control').setLevel(logging.CRITICAL)
         v = [x for x in sbc.get_brightness() if x is not None]
         if not v:
             raise OSError('no display reports brightness')

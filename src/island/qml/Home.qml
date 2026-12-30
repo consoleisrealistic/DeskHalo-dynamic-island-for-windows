@@ -83,7 +83,7 @@ Item {
                 T { y: 27; width: parent.width - 44; text: !media.has ? Ui.tr("Start something and it shows up here") : cfg.lyrics && media.line ? media.line : media.artist; color: media.has && cfg.lyrics && media.line ? media.accent : Ui.dim }
                 Btn { objectName: "floatOpen"; anchors.right: parent.right; anchors.rightMargin: 64; y: 2; s: 30; i: 15; n: "pip"; c: cfg.floaton ? media.accent : Ui.dim; visible: media.has; onTap: cfg.floaton = !cfg.floaton }
                 Btn { anchors.right: parent.right; anchors.rightMargin: 34; y: 2; s: 30; i: 15; n: "expand"; c: Ui.dim; visible: media.has; onTap: { root.shut(); hub.act("ambient") } }
-                Eq { anchors.right: parent.right; y: 10; h: 18; c: media.accent; run: media.play && cfg.viz && root.pace !== 2; t: root.wantpos ? root.beat : 0; opacity: media.has ? 1 : 0 }
+                Eq { anchors.right: parent.right; y: 10; h: 18; c: media.accent; run: media.play && cfg.viz && root.pace !== 2; free: root.glide && root.wantpos; t: root.wantpos ? root.beat : 0; opacity: media.has ? 1 : 0 }
 
                 Bar {
                     y: 50
