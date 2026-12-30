@@ -1,19 +1,21 @@
 {
-  "version": "1.7.1",
-  "released": "2026-12-28",
-  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.7.1/IslandSetup.exe",
-  "sha256": "a43017f77d638459f802bfb3e6125db763e9ae944dbf4d74ce2b5afdc6761d77",
-  "size": 55271226,
-  "release_page": "https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/tag/v1.7.1",
+  "version": "1.7.2",
+  "released": "2026-12-30",
+  "download_url": "https://github.com/consoleisrealistic/dynamic-island-for-windows/releases/download/v1.7.2/IslandSetup.exe",
+  "sha256": "88ef53775452f3691c7d7dc7bfcfc75ddbf9ed8e980aadac648a8c57b5aa0177",
+  "size": 55318408,
+  "release_page": "https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/tag/v1.7.2",
   "min_windows": "10.0.17763",
   "release_notes": [
-    "Fixed: Windows could write to the disk all the time while DeskHalo was running, on some PCs 20 to 50 MB every second. DeskHalo now reads your notifications only when one comes or goes. Thanks to aherrea for the detailed report",
-    "The first start after an install or an update is much quicker, because every page comes ready made",
-    "The welcome window no longer stutters while Settings loads in the background",
-    "Fixed: DeskHalo did not close when Windows or an installer asked it to",
-    "Fixed: Alt + F4 made the island disappear while DeskHalo kept running. Now it only folds the island",
-    "New: report an answer. Tell us when an answer in Ask is wrong or harmful, with the flag under it or in Settings, Ask & Translate",
-    "Smaller and tidier: code that DeskHalo no longer used is gone",
-    "DeskHalo has a new address on GitHub. Your updates keep working"
+    "Uses far less memory: in our tests about 170 MB went down to 30 to 45 MB while the island is closed. Nothing was removed",
+    "Lighter on the processor: the bars and the glow next to your music no longer keep the rest of the app busy, and scores are only fetched often while you follow a match",
+    "New Year: the last minute of the year counts down in the island, then a greeting waits until you close it. It comes every year and is gone after 2 January. You can turn it off in Settings",
+    "Fixed: AI agents had to wait for DeskHalo to load at every step",
+    "Fixed: phone pairing could be guessed. Codes now have six digits, and after five wrong tries pairing waits",
+    "Fixed: Nearby share could stop working after a faulty message from another device",
+    "Fixed: notifications now start by themselves when you allow them later in Windows, without a restart",
+    "Simplified Chinese is almost complete and reads properly now: more than 3,000 texts translated and checked by lingfengyannnnn",
+    "Fixed: 21 texts stayed in English in every language. Thanks to lingfengyannnnn for finding them",
+    "Saved logos, covers and the crash log no longer grow without a limit"
   ]
 }

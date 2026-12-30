@@ -21,6 +21,21 @@ Music, AI answers, a pet, search, notifications, timers, clipboard and live stat
 
 ---
 
+## What's new in 1.7.2
+
+- Uses far less memory: in our tests about 170 MB went down to 30 to 45 MB while the island is closed. Nothing was removed
+- Lighter on the processor: the bars and the glow next to your music no longer keep the rest of the app busy, and scores are only fetched often while you follow a match
+- New Year: the last minute of the year counts down in the island, then a greeting waits until you close it. It comes every year and is gone after 2 January. You can turn it off in Settings
+- Fixed: AI agents had to wait for DeskHalo to load at every step
+- Fixed: phone pairing could be guessed. Codes now have six digits, and after five wrong tries pairing waits
+- Fixed: Nearby share could stop working after a faulty message from another device
+- Fixed: notifications now start by themselves when you allow them later in Windows, without a restart
+- Simplified Chinese is almost complete and reads properly now: more than 3,000 texts translated and checked by lingfengyannnnn
+- Fixed: 21 texts stayed in English in every language. Thanks to lingfengyannnnn for finding them
+- Saved logos, covers and the crash log no longer grow without a limit
+
+---
+
 ## What's new in 1.7.1
 
 - Fixed: Windows could write to the disk all the time while DeskHalo was running, on some PCs 20 to 50 MB every second. DeskHalo now reads your notifications only when one comes or goes. Thanks to aherrea for the detailed report
@@ -121,6 +136,7 @@ Earlier versions: [release notes](https://github.com/consoleisrealistic/DeskHalo
 
 ## Contents
 
+- [What's new in 1.7.2](#whats-new-in-172)
 - [What's new in 1.7.1](#whats-new-in-171)
 - [What's new in 1.7.0](#whats-new-in-170)
 - [Shortcuts](#shortcuts)
@@ -284,7 +300,7 @@ The script checks your Windows version, downloads the latest official installer 
 
 ### Option 3: portable
 
-Download **Island-portable.zip** from the [latest release](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/latest), extract it anywhere and run `Island.exe`. The portable copy tells you about new versions but does not install them.
+Download **Island-portable.zip** from [1.7.1](https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/releases/tag/v1.7.1) (the portable 1.7.2 follows later), extract it anywhere and run `Island.exe`. The portable copy tells you about new versions but does not install them.
 
 ### Microsoft Store
 
@@ -389,5 +405,7 @@ This repository holds the source code ([src](src)), the website, documentation, 
 ## Credits
 
 Made by **[@consoleisrealistic](https://github.com/consoleisrealistic)**.
+
+Simplified Chinese translation by **lingfengyannnnn**.
 
 Built with [Qt for Python (PySide6)](https://doc.qt.io/qtforpython/), [psutil](https://github.com/giampaolo/psutil), [pycaw](https://github.com/AndreMiras/pycaw), [PyWinRT](https://github.com/pywinrt/pywinrt), lyrics from [LRCLIB](https://lrclib.net) and weather from [Open-Meteo](https://open-meteo.com). Packaged with [PyInstaller](https://pyinstaller.org) and [Inno Setup](https://jrsoftware.org/isinfo.php).
