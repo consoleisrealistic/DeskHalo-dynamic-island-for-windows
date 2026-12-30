@@ -219,6 +219,27 @@ footer a:hover{color:var(--ink)}
 @media (max-width:560px){.curs{grid-template-columns:repeat(2,1fr);gap:10px}.cu{padding:14px 12px 12px}.cu .ic img{width:36px;height:36px}.cu .ic img+img{width:24px;height:24px}.four{grid-template-columns:1fr}section{padding:84px 0}.chips button{padding:6px 11px;font-size:12px}header{padding-top:110px}.meta{gap:8px 16px}.lg{margin-right:4px}.final{padding:110px 0}.try{flex-direction:column}}
 @media (max-width:360px){.btn.sm{padding:8px 12px}.lg{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.meta a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.meta a:hover{color:var(--ink)}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.codebox h3{font-size:24px;letter-spacing:-.02em;margin-bottom:8px}
+.codebox p{color:var(--dim);max-width:600px;line-height:1.55}
+.codebox .cta{margin:0;flex:none;flex-wrap:nowrap}
+#ny{position:relative;display:flex;align-items:center;gap:22px;width:fit-content;max-width:100%;margin:0 auto 28px;padding:18px 20px 18px 28px;border-radius:32px;background:#000;border:1px solid rgba(255,255,255,.1);text-align:left;overflow:hidden;animation:nyin .7s cubic-bezier(.2,.9,.25,1)}
+#ny[hidden]{display:none}
+#ny canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ny>:not(canvas){position:relative}
+#ny b{color:#ffce73;font-size:44px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#ny strong{display:block;font-size:17px}
+#ny span{display:block;color:#c4c4ca;font-size:13.5px;margin-top:3px}
+#ny button{flex:none;border:0;border-radius:18px;padding:0 18px;height:36px;background:#f2f2f4;color:#000;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer}
+#ny button:hover{background:#fff}
+#ny.wait button{display:none}
+#ny.wait{padding-right:28px}
+@keyframes nyin{from{opacity:0;transform:translateY(-24px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){#ny{animation:none}}
+@media(max-width:820px){.codebox{flex-direction:column;align-items:flex-start;padding:24px}.codebox .cta{flex-wrap:wrap}}
+@media(max-width:560px){#ny{flex-wrap:wrap;gap:12px 16px;padding:18px 22px}#ny p{flex:1 1 150px}#ny button{width:100%}}
 </style>
 </head>
 <body>
@@ -234,11 +255,12 @@ footer a:hover{color:var(--ink)}
 <header id="top">
   <div class="glow" style="width:700px;height:500px;left:50%;top:-260px;transform:translateX(-50%);background:#7c3aed;opacity:.35"></div>
   <div class="wrap" style="position:relative">
+    <div id="ny" hidden role="status"><canvas aria-hidden="true"></canvas><b></b><p><strong></strong><span></span></p><button type="button" aria-label="Close">Same to you</button></div>
     <a class="tag rv" href="#new"><b id="tagv">v1.7.1</b><span id="tagt">Fixes constant disk writing, starts faster</span></a>
     <h1 class="rv">The Dynamic Island,<br><span class="grad">made for Windows.</span></h1>
     <p class="sub rv">DeskHalo lives at the top of your screen. It shows what's playing with synced lyrics, answers questions, watches your coding agents, tracks your day and pops up only when something matters.</p>
     <div class="cta rv"><a class="btn p" href="#download" id="cta1"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download free</a><a class="btn o" href="https://apps.microsoft.com/detail/9N1NRZLGGZ8M?mode=direct" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>Microsoft Store</a><a class="btn o" href="#guide">See every feature</a></div>
-    <div class="meta rv"><span><i></i><b id="dlh">—</b>&nbsp;downloads</span><span>Windows 10 &amp; 11</span><span>No account</span><span>No telemetry</span></div>
+    <div class="meta rv"><span><i></i><b id="dlh">—</b>&nbsp;downloads</span><span>Windows 10 &amp; 11</span><span>No account</span><span>No telemetry</span><span><a href="https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/tree/main/src" target="_blank" rel="noopener">Source code is public</a></span></div>
   </div>
   <div class="screen rv" id="screen">
     <div class="monitor"><video id="hv" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video></div>
@@ -385,6 +407,15 @@ footer a:hover{color:var(--ink)}
     <h2 class="rv">What's <span class="grad">new.</span></h2>
     <p class="lead rv">Straight from GitHub. DeskHalo tells you when an update is ready and installs it for you.</p>
     <div class="rel" id="rel"><div class="rl"><div class="h"><b>Loading releases…</b></div></div></div>
+  </div>
+</section>
+
+<section id="code" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="codebox rv">
+      <div><h3>All of the code is public</h3><p>DeskHalo runs in the background all day, so you should be able to see what it does. Every line of the app is on GitHub. Read it, run it from source, or point out what we got wrong.</p></div>
+      <div class="cta"><a class="btn o" href="https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/tree/main/src" target="_blank" rel="noopener">Read the code</a><a class="btn o" href="https://github.com/consoleisrealistic/DeskHalo-dynamic-island-for-windows/issues" target="_blank" rel="noopener">Report a bug</a></div>
+    </div>
   </div>
 </section>
 
@@ -748,6 +779,23 @@ fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`).then(r=>r.ok?
 fetch(`https://raw.githubusercontent.com/${repo}/main/version.json`,{cache:'no-store'}).then(r=>r.json()).then(v=>{
   $('#dv').textContent=v.version;$('#tagv').textContent='v'+v.version;$('#dd').textContent=new Date(v.released).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});$('#ds').textContent=(v.size/1048576).toFixed(1)+' MB';$('#dh').textContent=v.sha256;$('#dlb').href=v.download_url;$('#cta1').href=v.download_url;
 }).catch(()=>{});
+
+/* New Year: counts down on 31 December, wishes on 1 and 2 January, gone after that. Goes by the visitor's clock, every year. */
+(()=>{const box=$('#ny'),big=$('#ny b'),head=$('#ny strong'),sub=$('#ny span'),cv=$('#ny canvas');let shown='',timer=0;
+const seen=y=>{try{return localStorage.getItem('dh-ny')===String(y)}catch(e){return false}};
+const two=n=>String(n).padStart(2,'0');
+function look(){clearTimeout(timer);const d=new Date(),y=d.getFullYear(),wish=d.getMonth()===0&&d.getDate()<=2,wait=d.getMonth()===11&&d.getDate()===31;
+if(!wait&&!(wish&&!seen(y))){box.hidden=true;shown='';timer=setTimeout(look,60000);return}
+box.classList.toggle('wait',wait);
+if(wait){const s=Math.max(0,Math.ceil((new Date(y+1,0,1)-d)/1000));big.textContent=two(Math.floor(s/3600))+':'+two(Math.floor(s/60)%60)+':'+two(s%60);head.textContent='Until '+(y+1);sub.textContent='The new year is almost here'}
+else{big.textContent=y;head.textContent='Happy New Year';sub.textContent='From DeskHalo. Have a great '+y+'!'}
+box.hidden=false;const now=wait?'wait':'wish';if(now!==shown){shown=now;if(!wait)sparks()}
+timer=setTimeout(look,wait?1000-d.getMilliseconds()+5:30000)}
+$('#ny button').onclick=()=>{try{localStorage.setItem('dh-ny',String(new Date().getFullYear()))}catch(e){}box.hidden=true;look()};
+function sparks(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const k=devicePixelRatio||1,w=cv.width=cv.clientWidth*k,h=cv.height=cv.clientHeight*k,c=cv.getContext('2d'),cols=['#ffce73','#ff736b','#7dbfff'],all=[];
+for(let b=0;b<8;b++){const x=w*(.08+.84*Math.random()),y=h*(.2+.35*Math.random()),col=cols[b%3];for(let i=0;i<22;i++){const a=Math.PI*2*(i+Math.random()*.6)/22,v=h*(.35+.45*Math.random());all.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:b*.75,col})}}
+const t0=performance.now();(function draw(n){const t=(n-t0)/1000;c.clearRect(0,0,w,h);if(t>8.2||box.hidden)return;for(const p of all){const u=t-p.t;if(u<0||u>2)continue;const g=1-Math.exp(-u*2.6);c.globalAlpha=Math.max(0,1-u/2)*.8;c.fillStyle=p.col;c.beginPath();c.arc(p.x+p.vx*g,p.y+p.vy*g+14*k*u*u,1.5*k,0,7);c.fill()}requestAnimationFrame(draw)})(t0)}
+look()})();
 </script>
 </body>
 </html>
